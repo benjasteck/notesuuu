@@ -1,12 +1,12 @@
 <template>
-  <PageLayout overTitle="En samling af alle noter" title="Noter">
+  <PageLayout overTitle="A collection of all notes" title="Notes">
     <div class="note-list-container">
       <div class="list-options">
         <p>
           <button :class="{ active: sortByClass }" @click="toggleSortByClass">Filter class</button>
         </p>
         <p>
-          <button :class="{ active: sortByWeek }" @click="toggleSortByWeek">Filter week</button>
+          <button :class="{ active: sortByWeek }" @click="toggleSortByWeek">Filter type</button>
         </p>
         <p><input type="text" placeholder="Search.." v-model="searchQuery" /></p>
       </div>
@@ -14,7 +14,7 @@
         <!-- for hver note i filter listen lav en listitem -->
         <div class="listItem" v-for="note in filteredNotes" :key="note.id" @click="openNote(note)">
           <div class="list-item-left">
-            <p>{{ note.title }}</p>
+            <p class="list-item-left-title">{{ note.title }}</p>
             <p>{{ note.author }}</p>
           </div>
           <div class="list-item-right">
@@ -78,11 +78,16 @@
 }
 .listItem {
   display: flex;
-  justify-content: space-between;
   font-size: var(--font-size-small);
   border-bottom: 5px solid var(--main-accent-color-blue);
   cursor: pointer;
   border-radius: var(--border-radius-small);
+  gap: 20px;
+  padding: 1em;
+}
+.listItem p {
+  display: inline;
+  white-space: normal;
 }
 .listItem:hover {
   background-color: #ffffff;
@@ -90,6 +95,7 @@
 .list-item-left {
   display: flex;
   gap: var(--small-margin);
+  flex-wrap: wrap;
 }
 .list-item-left p:first-of-type {
   font-weight: 500;
@@ -97,6 +103,67 @@
 .list-item-right {
   display: flex;
   gap: var(--small-margin);
+  text-align: right;
+  min-width: 0; /* allow children to shrink */
+  width: fit-content;
+  white-space: normal;
+  margin-left: auto;
+}
+.list-item-left p,
+.list-item-right p {
+  display: inline-block; /* shrink to content width */
+  max-width: 100%; /* but wrap if too wide for container */
+  white-space: normal; /* allow wrapping */
+  overflow-wrap: break-word;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.list-item-left-title {
+  max-width: 20vw !important;
+}
+@media (max-width: 1200px) {
+  .list-item-left {
+    flex-direction: column;
+    gap: 10px 10px;
+  }
+  .list-item-right {
+    flex-direction: column;
+    gap: 10px 10px;
+  }
+  .list-item-right p:nth-child(2),
+  .list-item-right p:nth-child(4) {
+    display: none;
+  }
+  .list-options button {
+    width: 150px;
+  }
+  .list-options input {
+    width: 250px;
+  }
+}
+@media (max-width: 750px) {
+  .list-options button {
+    width: 100px;
+  }
+  .list-options input {
+    width: 200px;
+  }
+  .list {
+    padding: var(--small-margin);
+    width: calc(100% - 40px);
+  }
+}
+@media (max-width: 580px) {
+  .list-options button {
+    width: 60px;
+  }
+  .list-options input {
+    width: 150px;
+  }
+  .list-options {
+    justify-content: left;
+    gap: 10px;
+  }
 }
 </style>
 

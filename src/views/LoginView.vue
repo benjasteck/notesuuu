@@ -27,19 +27,19 @@
       <p v-if="errMsg" class="errMsg" style="color: var(--error-color)">{{ errMsg }}</p>
     </section>
   </div>
-  <div class="stickynote-big bigSticky1"><p>Notesu er en hjemmeside til deling af noter</p></div>
-  <div class="stickynote-big bigSticky2"><p>Kategoriser noter så de nemt kan findes senere</p></div>
+  <div class="stickynote-big bigSticky1"><p>Notesu is a website for sharing notes</p></div>
+  <div class="stickynote-big bigSticky2"><p>Categorize notes to find them later</p></div>
   <div class="stickynote-small smallSticky1">
-    <p>søg efter navn, dato m.m</p>
+    <p>Search by name, date etc.</p>
   </div>
   <div class="stickynote-small smallSticky2">
-    <p>hold styr over dine noter online</p>
+    <p>Keep track of your notes online</p>
   </div>
   <div class="stickynote-small smallSticky3">
-    <p>del med din klasse</p>
+    <p>Share with your friends</p>
   </div>
   <div class="stickynote-small smallSticky4">
-    <p>tillæg filer uden bøvl</p>
+    <p>Use AI to help you summarize</p>
   </div>
 </template>
 <style scoped>
@@ -233,7 +233,7 @@ const email = ref('')
 const password = ref('')
 const errMsg = ref('')
 
-//kalder auth method og hvis det passer så log in ellers så vis errmsg
+//kalder sign in auth method og hvis det passer så log in ellers så vis errmsg
 const login = async () => {
   if (!email.value || !password.value) {
     errMsg.value = 'Please fill in both fields'

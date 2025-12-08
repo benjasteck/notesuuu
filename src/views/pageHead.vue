@@ -21,7 +21,7 @@ defineProps({
   width: 90%;
   max-width: 1500px;
   height: 100%;
-
+  min-width: 300px;
   margin: 0 auto;
 }
 .home-over-title {
@@ -46,5 +46,15 @@ defineProps({
   font-size: var(--font-size-medium);
   font-weight: 400;
   margin-bottom: 50px;
+}
+@media (max-width: 980px) {
+  .home-under-title {
+    font-size: clamp(32.3px, 4.9vw, 48px) !important;
+  }
+}
+@media (max-width: 800px) {
+  .home-title {
+    font-size: clamp(32px, 20.87vw, 128px);
+  }
 }
 </style>

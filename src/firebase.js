@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app'
 import { getFirestore } from 'firebase/firestore'
 import { getAuth, GoogleAuthProvider } from 'firebase/auth'
+import { getAI, getGenerativeModel, GoogleAIBackend } from 'firebase/ai'
 
 // Your Firebase configuration (keep your real keys here)
 const firebaseConfig = {
@@ -15,7 +16,8 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig)
-
+const ai = getAI(app, { backend: new GoogleAIBackend() })
+export const model = getGenerativeModel(ai, { model: 'gemini-2.5-flash' })
 // Export Firestore and Auth for use in your app
 export const db = getFirestore(app)
 export const auth = getAuth(app)

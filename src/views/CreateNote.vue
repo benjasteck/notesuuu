@@ -1,37 +1,41 @@
 <template>
-  <PageLayout overTitle="Opret en ny note!" title="Ny Note">
+  <PageLayout overTitle="Create a new note!" title="New Note">
     <section class="create-note-form">
-      <p><input type="text" placeholder="Titel.." v-model="title" /></p>
-      <p><textarea placeholder="Tekst.." v-model="bodyText"></textarea></p>
+      <p><input type="text" placeholder="Title.." v-model="title" /></p>
+      <p><textarea placeholder="Text.." v-model="bodyText"></textarea></p>
       <div class="selects">
         <select v-model="week">
-          <option value="">Uge:</option>
-          <option value="Uge 33">Uge 33</option>
-          <option value="Uge 34">Uge 34</option>
-          <option value="Uge 35">Uge 35</option>
-          <option value="Uge 36">Uge 36</option>
-          <option value="Uge 37">Uge 37</option>
-          <option value="Uge 38">Uge 38</option>
-          <option value="Uge 39">Uge 39</option>
-          <option value="Uge 40">Uge 40</option>
-          <option value="Uge 41">Uge 41</option>
-          <option value="Uge 42">Uge 42</option>
-          <option value="Uge 43">Uge 43</option>
+          <option value="">Type:</option>
+          <option value="Core Theory">Core Theory</option>
+          <option value="Methods and Calculations">Methods and Calculations</option>
+          <option value="Definitions and terms">Definitions and terms</option>
+          <option value="Examples and applications">Examples and applications</option>
+          <option value="Analysies and interpretations">Analysies and interpretations</option>
+          <option value="Summaries and overviews">Summaries and overviews</option>
+          <option value="Exams and revisions">Exams and revisions</option>
+          <option value="Oral preps">Oral preps</option>
+          <option value="Mixed bag">Mixed bag</option>
+          <option value="Other">Other</option>
         </select>
         <select v-model="className">
-          <option value="">Klasse:</option>
-          <option value="Adv JS Apps">Adv JS Apps</option>
-          <option value="Content Management Systems">Content Management Systems</option>
-          <option value="Digital Marketing">Digital Marketing</option>
-          <option value="Drone Pilot">Drone Pilot</option>
-          <option value="DTP Adobe">DTP Adobe</option>
+          <option value="">Class:</option>
+          <option value="Physics">Physics</option>
+          <option value="Math">Math</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Geography">Geography</option>
+          <option value="Biology">Biology</option>
+          <option value="EDB(I.T)">EDB(I.T)</option>
+          <option value="English">English</option>
+          <option value="Turkish">Turkish</option>
+          <option value="Philosophy">Philosophy</option>
+          <option value="Religion">Religion</option>
+          <option value="Music">Music</option>
         </select>
         <select v-model="isPublic">
-          <option value="">Synlighed:</option>
-          <option :value="true">Offentlig</option>
-          <option :value="false">Privat</option>
+          <option :value="true">Public</option>
+          <option :value="false">Private</option>
         </select>
-        <p><button @click.prevent="submitNote">Publiser</button></p>
+        <p><button @click.prevent="submitNote">Publish</button></p>
       </div>
     </section>
   </PageLayout>
@@ -86,7 +90,7 @@
 }
 .selects {
   display: flex;
-  gap: 50px;
+  gap: 20px;
 }
 select {
   min-width: 20%;
@@ -134,6 +138,38 @@ option {
   border-radius: 15px;
   outline: none;
   border: none;
+}
+@media (max-width: 925px) {
+  .selects button {
+    width: 100px;
+  }
+  .selects {
+    gap: 5px;
+  }
+  select {
+    width: 125px;
+    padding-left: 5px;
+  }
+  .create-note-form {
+    min-height: none;
+  }
+}
+@media (max-width: 600px) {
+  .selects {
+    display: block;
+  }
+  select {
+    margin-right: 5px;
+    margin-bottom: 10px;
+    width: fit-content;
+    min-width: 150px;
+  }
+  .selects button {
+    width: 100%;
+  }
+  .create-note-form {
+    margin-top: 20px;
+  }
 }
 </style>
 

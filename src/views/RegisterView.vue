@@ -2,7 +2,7 @@
   <h1>Notesu</h1>
   <div class="formContainer">
     <div class="log-in-title-wrapper">
-      <h2>Registrer</h2>
+      <h2>Register</h2>
     </div>
 
     <section>
@@ -21,19 +21,19 @@
       </div>
     </section>
   </div>
-  <div class="stickynote-big bigSticky1"><p>Notesu er en hjemmeside til deling af noter</p></div>
-  <div class="stickynote-big bigSticky2"><p>Kategoriser noter så de nemt kan findes senere</p></div>
+  <div class="stickynote-big bigSticky1"><p>Notesu is a website for sharing notes</p></div>
+  <div class="stickynote-big bigSticky2"><p>Categorize notes to find them later</p></div>
   <div class="stickynote-small smallSticky1">
-    <p>søg efter navn, dato m.m</p>
+    <p>Search by name, date etc.</p>
   </div>
   <div class="stickynote-small smallSticky2">
-    <p>hold styr over dine noter online</p>
+    <p>Keep track of your notes online</p>
   </div>
   <div class="stickynote-small smallSticky3">
-    <p>del med din klasse</p>
+    <p>Share with your friends</p>
   </div>
   <div class="stickynote-small smallSticky4">
-    <p>tillæg filer uden bøvl</p>
+    <p>Use AI to help you summarize</p>
   </div>
 </template>
 <style scoped>
@@ -226,30 +226,26 @@ import {
 } from 'firebase/auth'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+
 const email = ref('')
 const password = ref('')
 const router = useRouter()
-
 const auth = getAuth()
 
+//tager emailen og splitter den før @ og sætter det til displayname fks navn@email blir til navn
 const register = async () => {
   try {
     const userCredential = await createUserWithEmailAndPassword(auth, email.value, password.value)
     const user = userCredential.user
-
-    // If username is empty, derive from email
     const displayName = username.value || email.value.split('@')[0]
 
-    // Set the displayName in Auth
     await updateProfile(user, { displayName })
-
-    // Now displayName is set, redirect to home
-    console.log('User created with displayName:', user.displayName)
     router.push('/home')
   } catch (error) {
     console.error(error.code, error.message)
   }
 }
+
 const signInWithGoogle = () => {
   const provider = new GoogleAuthProvider()
   signInWithPopup(getAuth(), provider)

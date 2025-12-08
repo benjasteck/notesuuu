@@ -28,7 +28,7 @@
 
   --font-size-big: 128px;
   --font-size-medium: 48px;
-  --font-size-small: 32px;
+  --font-size-small: clamp(16px, 2vw, 32px);
   --font-size-tiny: 19px;
 }
 body {
@@ -42,7 +42,7 @@ body {
 }
 .sidebar {
   width: 100px;
-  height: 100vh;
+  min-height: 100vh;
 }
 nav {
   display: flex;

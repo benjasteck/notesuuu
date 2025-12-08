@@ -1,9 +1,9 @@
 <template>
   <PageLayout
-    :overTitle="`Hej ${userStore.navn}`"
+    :overTitle="`Hey ${userStore.navn}`"
     title="Profil"
-    subtitle="Dette din personlige profil💁🏼<br/>
-    Her kan du redigere dine oplysninger"
+    subtitle="This is your personal profile💁🏼<br/>
+    Here you can edit your information"
   >
     <div class="containere">
       <input
@@ -11,15 +11,15 @@
         name=""
         id=""
         class="info-container"
-        placeholder="navn"
+        placeholder="Name"
         v-model="userStore.navn"
         @blur="validateName"
       /><!--henter navn fra store-->
       <div class="info-container">
         <p>{{ userStore.email }}</p>
       </div>
-      <p class="button2"><button @click="update">Updater Profil</button></p>
-      <p class="button"><button @click="del">Slet profil</button></p>
+      <p class="button2"><button @click="update">Update Profile</button></p>
+      <p class="button"><button @click="del">Delete Profile</button></p>
     </div>
     <img src="../assets/girl.png" alt="" />
   </PageLayout>
@@ -27,7 +27,8 @@
 
 <style scoped>
 .containere {
-  width: 850px;
+  width: 100%;
+  max-width: 850px;
   height: 360px;
   display: flex;
   flex-direction: column;
@@ -83,6 +84,20 @@ img {
   height: calc(100% - 80px);
   width: auto;
 }
+@media (max-width: 1600px) {
+  img {
+    height: auto;
+    width: 30%;
+  }
+}
+@media (max-width: 1320px) {
+  img {
+    display: none;
+  }
+  .button {
+    margin-top: 0;
+  }
+}
 </style>
 
 <script setup>
@@ -98,18 +113,18 @@ const { updateUser, deleteUserAccount } = useProfile()
 //valider inputted, skal være imellem 3 og 15 tegn, numre mellemrum og ingen special karaktere
 const validateName = () => {
   if (!userStore.navn || userStore.navn.trim().length === 0) {
-    error.value = 'Navn må ikke være tomt.'
+    error.value = 'Name must be filled.'
     return false
   } else if (userStore.navn.length < 3) {
-    error.value = 'Navn skal være mindst 3 karakterer.'
+    error.value = 'Name must be atleast 3 characters'
     return false
   } else if (userStore.navn.length > 15) {
-    error.value = 'Navn må højst være 15 karakterer.'
+    error.value = 'Name cannot be longer than 15 characters'
     return false
   }
   const regex = /^[a-zA-Z0-9\s]+$/
   if (!regex.test(userStore.navn)) {
-    error.value = 'Navn må ikke indeholde specialtegn.'
+    error.value = 'Name cannot contain special characters'
     return false
   } else {
     error.value = ''

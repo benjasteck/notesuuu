@@ -4,6 +4,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { getFirestore, doc, getDoc, Timestamp } from 'firebase/firestore'
 import { useDateFormatter } from '../composables/useDateFormatter'
 import { useCurrentUser } from '@/composables/useCurrentUser'
+import { summarizeText } from '../env/key'
+import { translateText } from '../env/key'
 
 const db = getFirestore()
 const route = useRoute()
@@ -41,6 +43,48 @@ const rediger = () => {
   }
   router.push(`/notes/${note.value.id}/edit`)
 }
+
+async function handleClick() {
+  const textElement = document.querySelector('.body-text')
+  const textToSummarize = textElement ? textElement.textContent : ''
+  const modal = document.querySelector('.modal')
+
+  const result = await summarizeText(textToSummarize)
+
+  const output = document.querySelector('#ai-response')
+
+  // Split on * and turn into list items
+  const items = result
+    .split('*')
+    .map((item) => item.trim())
+    .filter(Boolean)
+
+  output.innerHTML = `
+    <ul>
+      ${items.map((item) => `<li>${item}</li>`).join('')}
+    </ul>
+  `
+  modal.style.display = 'block'
+}
+async function handleClickTranslate() {
+  const textElement = document.querySelector('.body-text')
+  const textToTranslate = textElement ? textElement.textContent : ''
+  const modal = document.querySelector('.modal')
+
+  const result = await translateText(textToTranslate)
+
+  const output = document.querySelector('#ai-response')
+
+  // Split on * and turn into list items
+
+  output.innerHTML = result
+  modal.style.display = 'block'
+}
+
+function closeModal() {
+  const modal = document.querySelector('.modal')
+  modal.style.display = 'none'
+}
 </script>
 
 <template>
@@ -59,9 +103,21 @@ const rediger = () => {
     <div class="body-text-container">
       <p class="body-text">{{ note.bodyText }}</p>
     </div>
-    <p v-if="isAuthor">
-      <button @click="rediger">Rediger</button>
-    </p>
+    <div class="single-note-buttons">
+      <p v-if="isAuthor">
+        <button @click="rediger">Edit</button>
+      </p>
+      <p><button @click="handleClick">Bullet points with AI</button></p>
+      <p><button @click="handleClickTranslate">Translate to English</button></p>
+    </div>
+    <div class="modal">
+      <div class="top-part">
+        <h2>Response from AI:</h2>
+        <button @click="closeModal">x</button>
+      </div>
+
+      <p id="ai-response"></p>
+    </div>
   </section>
 
   <!-- hvis note ikke er loaded -->
@@ -111,6 +167,7 @@ const rediger = () => {
   height: 45vh;
   border-radius: var(--border-radius-big);
   border: 5px solid var(--main-accent-color-blue);
+  overflow-y: auto;
 }
 .body-text {
   font-size: var(--font-size-small);
@@ -128,5 +185,42 @@ button {
 }
 button:hover {
   background-color: var(--hover-color);
+}
+.single-note-buttons {
+  display: flex;
+  gap: var(--small-margin);
+}
+.modal {
+  position: absolute;
+  background-color: var(--secondary-color);
+  height: 500px;
+  width: calc(70% - 100px);
+  padding: 10px;
+  filter: drop-shadow(2px 2px 5px #161616);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow-y: auto;
+  display: none;
+}
+#ai-response {
+  font-size: 22px;
+}
+.top-part {
+  display: flex;
+  justify-content: space-between;
+}
+.top-part button {
+  height: 40px;
+  width: 40px;
+  padding: 0;
+  padding-bottom: 3px;
+  margin-top: 15px;
+  margin-right: 15px;
+}
+@media (max-width: 800px) {
+  .home-title {
+    font-size: clamp(32px, 16vw, 128px) !important;
+  }
 }
 </style>

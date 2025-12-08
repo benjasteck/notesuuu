@@ -1,13 +1,13 @@
 <template>
   <PageLayout
-    :overTitle="`Hej ${userStore.navn}`"
-    title="Hjem"
-    subtitle="Klar til at studere? 🧑‍🏫 <br/> Se dine noter herunder eller lav en ny!"
+    :overTitle="`Hi ${userStore.navn}`"
+    title="Home"
+    subtitle="Are you ready to study? 🧑‍🏫 <br/> See your notes or make a new one!"
   >
     <div class="accordion-wrapper">
       <!-- check om der er personlige notes -->
       <p v-if="!groupedNotes || Object.keys(groupedNotes).length === 0">
-        Du har ikk skrevet nogen notes...
+        You haven't written any notes...
       </p>
       <!-- ellers loop igennem dem via groupednotes fra composable-->
       <div v-for="(notes, cls) in groupedNotes" :key="cls" class="accordion">
@@ -24,10 +24,10 @@
         </div>
       </div>
     </div>
-    <p class="knap1"><button class="knap" @click="skrivNy">Skriv En Ny Note!</button></p>
+    <p class="knap1"><button class="knap" @click="skrivNy">Write a new note!</button></p>
   </PageLayout>
   <div class="stickynote-big bigSticky1">
-    <p>har du brug for hjælp? kontakt over: <span>notesu@gmail.com</span></p>
+    <p>Need help? Contact over: <span>notesu@gmail.com</span></p>
   </div>
   <img class="hand-image" src="../assets/hand.png" alt="" />
 </template>
@@ -52,6 +52,7 @@ input {
   width: 100%;
 
   overflow: hidden;
+  overflow-x: auto;
   margin-bottom: 16px;
 }
 
@@ -65,6 +66,7 @@ input {
   cursor: pointer;
   font-size: var(--font-size-small);
   transition: 0.3s ease-in;
+  width: 100%;
 }
 .accordion-label:hover {
   background: rgb(239, 246, 250);
@@ -84,12 +86,15 @@ input {
   background: rgb(245, 252, 255);
   -webkit-transition: all 0.3s;
   transition: all 0.3s;
+  display: flex;
+  flex-wrap: wrap;
 }
 .accordion-content a {
   margin: 0;
   font-size: var(--font-size-tiny);
   color: var(--hover-color);
   margin-left: 20px;
+  display: block;
 }
 input:checked + .accordion-label {
   background: var(--secondary-color);
@@ -112,6 +117,13 @@ input:checked ~ .accordion-content {
   font-size: var(--font-size-small);
   font-family: 'Lora', serif;
   text-shadow: 2px 2px 2px #5b7271;
+  transition: 0.3s ease-in;
+}
+.knap:hover {
+  cursor: pointer;
+  background: rgb(239, 246, 250);
+  color: #5b7271;
+  text-shadow: none;
 }
 .stickynote-big {
   position: absolute;
@@ -144,6 +156,36 @@ input:checked ~ .accordion-content {
   right: 0;
   height: 50%;
   width: auto;
+}
+@media (max-width: 1500px) {
+  .hand-image {
+    height: auto;
+    width: 25%;
+  }
+}
+@media (max-width: 1350px) {
+  .hand-image {
+    display: none;
+  }
+}
+@media (max-width: 1200px) {
+  .stickynote-big {
+    height: 100px;
+    width: 190px;
+  }
+}
+@media (max-width: 1036px) {
+  .accordion-wrapper {
+    width: 100%;
+  }
+  .knap {
+    width: 100%;
+  }
+}
+@media (max-width: 725px) {
+  .stickynote-big {
+    display: none;
+  }
 }
 </style>
 
